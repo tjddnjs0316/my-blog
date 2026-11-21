@@ -1,0 +1,270 @@
+---
+---
+
+/* Chirpy 기본 스타일을 그대로 불러온 뒤, 아래에 커스텀 스타일을 덧붙인다. */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* ==========================================================================
+   ✨ MZ 테마: Y2K 오로라 그라데이션 + 글래스모피즘
+   - 색은 아래 변수만 바꾸면 전체 톤이 바뀐다.
+   ========================================================================== */
+
+/* ---------- 라이트 모드 팔레트 ---------- */
+:root:not([data-bs-theme]),
+:root[data-bs-theme='light'] {
+  --mz-base: #fbf6ff;
+  --mz-blob-1: #c4b5fd; /* 라벤더 */
+  --mz-blob-2: #f9a8d4; /* 핑크 */
+  --mz-blob-3: #99f6e4; /* 민트 */
+  --mz-blob-4: #fde68a; /* 레몬 */
+  --mz-blob-opacity: 0.75;
+  --mz-glass: rgba(255, 255, 255, 0.58);
+  --mz-glass-strong: rgba(255, 255, 255, 0.72);
+  --mz-glass-border: rgba(255, 255, 255, 0.85);
+  --mz-shadow: 0 8px 32px rgba(124, 58, 237, 0.1);
+  --mz-shadow-hover: 0 14px 40px rgba(219, 39, 119, 0.18);
+  --mz-accent-from: #8b5cf6;
+  --mz-accent-to: #ec4899;
+  --mz-grain-opacity: 0.18;
+
+  --main-bg: transparent;
+  --sidebar-bg: rgba(255, 255, 255, 0.45);
+  --topbar-bg: rgba(251, 246, 255, 0.55);
+  --card-bg: var(--mz-glass);
+}
+
+/* ---------- 다크 모드 팔레트 (네온) ---------- */
+@mixin mz-dark {
+  --mz-base: #0c0a1d;
+  --mz-blob-1: #7c3aed; /* 바이올렛 */
+  --mz-blob-2: #db2777; /* 핫핑크 */
+  --mz-blob-3: #0891b2; /* 시안 */
+  --mz-blob-4: #4f46e5; /* 인디고 */
+  --mz-blob-opacity: 0.45;
+  --mz-glass: rgba(24, 20, 48, 0.55);
+  --mz-glass-strong: rgba(24, 20, 48, 0.72);
+  --mz-glass-border: rgba(255, 255, 255, 0.1);
+  --mz-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --mz-shadow-hover: 0 14px 40px rgba(167, 139, 250, 0.25);
+  --mz-accent-from: #a78bfa;
+  --mz-accent-to: #f472b6;
+  --mz-grain-opacity: 0.12;
+
+  --main-bg: transparent;
+  --sidebar-bg: rgba(16, 13, 36, 0.55);
+  --topbar-bg: rgba(12, 10, 29, 0.55);
+  --card-bg: var(--mz-glass);
+}
+
+:root[data-bs-theme='dark'] {
+  @include mz-dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) {
+    @include mz-dark;
+  }
+}
+
+/* ---------- 배경: 오로라 블롭 + 필름 그레인 ---------- */
+body {
+  background-color: var(--mz-base);
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 오로라 블롭 (천천히 일렁임) */
+body::before {
+  inset: -20%;
+  opacity: var(--mz-blob-opacity);
+  background:
+    radial-gradient(38% 42% at 18% 22%, var(--mz-blob-1) 0%, transparent 70%),
+    radial-gradient(34% 38% at 82% 18%, var(--mz-blob-2) 0%, transparent 70%),
+    radial-gradient(40% 40% at 72% 82%, var(--mz-blob-3) 0%, transparent 70%),
+    radial-gradient(30% 34% at 22% 84%, var(--mz-blob-4) 0%, transparent 70%);
+  filter: blur(40px) saturate(1.2);
+  animation: mz-aurora 28s ease-in-out infinite alternate;
+}
+
+/* 필름 그레인 (노이즈 텍스처) */
+body::after {
+  opacity: var(--mz-grain-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes mz-aurora {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) rotate(8deg) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-3%, 4%, 0) rotate(-6deg) scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
+
+/* ---------- 유리 질감 공통 ---------- */
+#sidebar,
+#topbar-wrapper,
+.post-preview,
+#home-intro,
+#panel-wrapper .panel-heading + *,
+#access-lastmod,
+#access-tags,
+.post-tail-wrapper,
+#tail-wrapper {
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+
+#sidebar {
+  border-right: 1px solid var(--mz-glass-border);
+}
+
+#topbar-wrapper {
+  border-bottom: 1px solid var(--mz-glass-border);
+}
+
+/* 홈 글 카드 & 인트로 카드 */
+#post-list .post-preview,
+#home-intro {
+  background: var(--mz-glass) !important;
+  border: 1px solid var(--mz-glass-border) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--mz-shadow) !important;
+  overflow: hidden;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease;
+}
+
+#post-list .post-preview:hover {
+  transform: translateY(-4px) rotate(-0.3deg);
+  box-shadow: var(--mz-shadow-hover) !important;
+}
+
+#post-list .card-wrapper .preview-img img {
+  border-radius: 16px;
+}
+
+/* 고정글(pin) 배지를 스티커처럼 */
+#post-list .card-wrapper .pin {
+  color: var(--mz-accent-to);
+}
+
+/* ---------- 타이포 포인트 ---------- */
+/* 사이드바 블로그 제목: 그라데이션 텍스트 */
+#sidebar .site-title {
+  background: linear-gradient(90deg, var(--mz-accent-from), var(--mz-accent-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* 아바타에 그라데이션 링 */
+#sidebar #avatar {
+  padding: 3px;
+  background: conic-gradient(
+    from 180deg,
+    var(--mz-accent-from),
+    var(--mz-accent-to),
+    #fbbf24,
+    var(--mz-accent-from)
+  );
+  box-shadow: var(--mz-shadow);
+}
+
+#sidebar #avatar img {
+  border-radius: 50%;
+  border: 3px solid var(--mz-base);
+}
+
+/* 사이드바 활성 메뉴: 알약(pill) 모양 */
+#sidebar .nav-item.active .nav-link {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--mz-accent-from), var(--mz-accent-to));
+  color: #fff !important;
+}
+
+#sidebar .nav-item.active .nav-link i,
+#sidebar .nav-item.active .nav-link span {
+  color: #fff !important;
+}
+
+/* 글 제목 */
+#post-list .card-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h1[data-toc-skip] {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* 태그 / 카테고리 칩을 알약으로 */
+.post-tag,
+.post-tags .post-tag,
+#access-tags .post-tag {
+  border-radius: 999px !important;
+  background: var(--mz-glass-strong) !important;
+  border: 1px solid var(--mz-glass-border) !important;
+  transition: all 0.2s ease;
+}
+
+.post-tag:hover {
+  background: linear-gradient(90deg, var(--mz-accent-from), var(--mz-accent-to)) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+/* 본문 영역도 살짝 유리판 위에 */
+article.px-1 {
+  background: var(--mz-glass);
+  border: 1px solid var(--mz-glass-border);
+  border-radius: 22px;
+  padding: 1.5rem 1.75rem !important;
+  box-shadow: var(--mz-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+
+@media (max-width: 576px) {
+  article.px-1 {
+    padding: 1.1rem 1rem !important;
+    border-radius: 16px;
+  }
+}
+
+/* 텍스트 드래그 색 */
+::selection {
+  background: var(--mz-accent-to);
+  color: #fff;
+}
+
+/* 스크롤바 */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--mz-accent-from), var(--mz-accent-to));
+  border-radius: 999px;
+}

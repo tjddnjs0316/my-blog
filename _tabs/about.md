@@ -6,7 +6,7 @@ order: 2
 
 ## 소개글
 
-![프로필 사진](/assets/img/avatar.jpg){: width="200" .rounded-circle }
+![프로필 사진](/assets/img/profile-full.jpg){: width="240" height="330" style="border: 1px solid var(--sw-line)" }
 
 안녕하세요 블로그 주인장 조성원입니다!
 

@@ -9,262 +9,360 @@
 ';
 
 /* ==========================================================================
-   ✨ MZ 테마: Y2K 오로라 그라데이션 + 글래스모피즘
-   - 색은 아래 변수만 바꾸면 전체 톤이 바뀐다.
+   흰색 테마: 글이 먼저 보이도록 배경과 장식을 뺐다.
+   - 색을 다시 넣고 싶으면 아래 변수부터 바꾼다.
    ========================================================================== */
 
-/* ---------- 라이트 모드 팔레트 ---------- */
+/* ---------- 라이트 모드 ---------- */
 :root:not([data-bs-theme]),
 :root[data-bs-theme='light'] {
-  --mz-base: #fbf6ff;
-  --mz-blob-1: #c4b5fd; /* 라벤더 */
-  --mz-blob-2: #f9a8d4; /* 핑크 */
-  --mz-blob-3: #99f6e4; /* 민트 */
-  --mz-blob-4: #fde68a; /* 레몬 */
-  --mz-blob-opacity: 0.75;
-  --mz-glass: rgba(255, 255, 255, 0.58);
-  --mz-glass-strong: rgba(255, 255, 255, 0.72);
-  --mz-glass-border: rgba(255, 255, 255, 0.85);
-  --mz-shadow: 0 8px 32px rgba(124, 58, 237, 0.1);
-  --mz-shadow-hover: 0 14px 40px rgba(219, 39, 119, 0.18);
-  --mz-accent-from: #8b5cf6;
-  --mz-accent-to: #ec4899;
-  --mz-grain-opacity: 0.18;
+  --sw-line: #e4e4e7; /* 카드, 메뉴의 얇은 선 */
+  --sw-line-hover: #b9b9c0;
+  --sw-fill: #f4f4f5; /* 선택된 메뉴, 태그 */
+  --sw-ink: #18181b; /* 제목 */
+  --sw-shadow-hover: 0 6px 20px rgba(24, 24, 27, 0.08);
 
-  --main-bg: transparent;
-  --sidebar-bg: rgba(255, 255, 255, 0.45);
-  --topbar-bg: rgba(251, 246, 255, 0.55);
-  --card-bg: var(--mz-glass);
+  --main-bg: #ffffff;
+  --sidebar-bg: #ffffff;
+  --topbar-bg: #ffffff;
+  --card-bg: #ffffff;
+  --sidebar-hover-bg: var(--sw-fill);
+  --avatar-border-color: var(--sw-line);
+  --text-color: #2f2f35;
+  --text-muted-color: #6b6b73;
+  --heading-color: var(--sw-ink);
 }
 
-/* ---------- 다크 모드 팔레트 (네온) ---------- */
-@mixin mz-dark {
-  --mz-base: #0c0a1d;
-  --mz-blob-1: #7c3aed; /* 바이올렛 */
-  --mz-blob-2: #db2777; /* 핫핑크 */
-  --mz-blob-3: #0891b2; /* 시안 */
-  --mz-blob-4: #4f46e5; /* 인디고 */
-  --mz-blob-opacity: 0.45;
-  --mz-glass: rgba(24, 20, 48, 0.55);
-  --mz-glass-strong: rgba(24, 20, 48, 0.72);
-  --mz-glass-border: rgba(255, 255, 255, 0.1);
-  --mz-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  --mz-shadow-hover: 0 14px 40px rgba(167, 139, 250, 0.25);
-  --mz-accent-from: #a78bfa;
-  --mz-accent-to: #f472b6;
-  --mz-grain-opacity: 0.12;
+/* ---------- 다크 모드 (색 없이 어둡게만) ---------- */
+@mixin sw-dark {
+  --sw-line: #303036;
+  --sw-line-hover: #55555e;
+  --sw-fill: #27272b;
+  --sw-ink: #ececef;
+  --sw-shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.35);
 
-  --main-bg: transparent;
-  --sidebar-bg: rgba(16, 13, 36, 0.55);
-  --topbar-bg: rgba(12, 10, 29, 0.55);
-  --card-bg: var(--mz-glass);
+  --main-bg: #1b1b1e;
+  --sidebar-bg: #1b1b1e;
+  --topbar-bg: #1b1b1e;
+  --card-bg: #1f1f23;
+  --sidebar-hover-bg: var(--sw-fill);
+  --avatar-border-color: var(--sw-line-hover);
+  --text-color: #c9c9ce;
+  --text-muted-color: #9a9aa3;
+  --heading-color: var(--sw-ink);
 }
 
 :root[data-bs-theme='dark'] {
-  @include mz-dark;
+  @include sw-dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-bs-theme]) {
-    @include mz-dark;
+    @include sw-dark;
   }
 }
 
-/* ---------- 배경: 오로라 블롭 + 필름 그레인 ---------- */
-body {
-  background-color: var(--mz-base);
-}
-
-body::before,
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-}
-
-/* 오로라 블롭 (천천히 일렁임) */
-body::before {
-  inset: -20%;
-  opacity: var(--mz-blob-opacity);
-  background:
-    radial-gradient(38% 42% at 18% 22%, var(--mz-blob-1) 0%, transparent 70%),
-    radial-gradient(34% 38% at 82% 18%, var(--mz-blob-2) 0%, transparent 70%),
-    radial-gradient(40% 40% at 72% 82%, var(--mz-blob-3) 0%, transparent 70%),
-    radial-gradient(30% 34% at 22% 84%, var(--mz-blob-4) 0%, transparent 70%);
-  filter: blur(40px) saturate(1.2);
-  animation: mz-aurora 28s ease-in-out infinite alternate;
-}
-
-/* 필름 그레인 (노이즈 텍스처) */
-body::after {
-  opacity: var(--mz-grain-opacity);
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-@keyframes mz-aurora {
-  0% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-  }
-  50% {
-    transform: translate3d(4%, -3%, 0) rotate(8deg) scale(1.08);
-  }
-  100% {
-    transform: translate3d(-3%, 4%, 0) rotate(-6deg) scale(1.03);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body::before {
-    animation: none;
-  }
-}
-
-/* ---------- 유리 질감 공통 ---------- */
-#sidebar,
-#topbar-wrapper,
-.post-preview,
-#home-intro,
-#panel-wrapper .panel-heading + *,
-#access-lastmod,
-#access-tags,
-.post-tail-wrapper,
-#tail-wrapper {
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  backdrop-filter: blur(16px) saturate(1.4);
-}
-
+/* ---------- 사이드바 ---------- */
 #sidebar {
-  border-right: 1px solid var(--mz-glass-border);
+  border-right: 1px solid var(--sw-line);
 }
 
-#topbar-wrapper {
-  border-bottom: 1px solid var(--mz-glass-border);
-}
-
-/* 홈 글 카드 & 인트로 카드 */
-#post-list .post-preview,
-#home-intro {
-  background: var(--mz-glass) !important;
-  border: 1px solid var(--mz-glass-border) !important;
-  border-radius: 22px !important;
-  box-shadow: var(--mz-shadow) !important;
-  overflow: hidden;
-  transition:
-    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.25s ease;
-}
-
-#post-list .post-preview:hover {
-  transform: translateY(-4px) rotate(-0.3deg);
-  box-shadow: var(--mz-shadow-hover) !important;
-}
-
-#post-list .card-wrapper .preview-img img {
-  border-radius: 16px;
-}
-
-/* 고정글(pin) 배지를 스티커처럼 */
-#post-list .card-wrapper .pin {
-  color: var(--mz-accent-to);
-}
-
-/* ---------- 타이포 포인트 ---------- */
-/* 사이드바 블로그 제목: 그라데이션 텍스트 */
 #sidebar .site-title {
-  background: linear-gradient(90deg, var(--mz-accent-from), var(--mz-accent-to));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
+  color: var(--sw-ink) !important;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
-/* 아바타에 그라데이션 링 */
+#sidebar .site-subtitle {
+  color: var(--text-muted-color);
+}
+
 #sidebar #avatar {
-  padding: 3px;
-  background: conic-gradient(
-    from 180deg,
-    var(--mz-accent-from),
-    var(--mz-accent-to),
-    #fbbf24,
-    var(--mz-accent-from)
-  );
-  box-shadow: var(--mz-shadow);
+  box-shadow: 0 0 0 1px var(--avatar-border-color);
 }
 
-#sidebar #avatar img {
-  border-radius: 50%;
-  border: 3px solid var(--mz-base);
-}
-
-/* 사이드바 활성 메뉴: 알약(pill) 모양 */
-#sidebar .nav-item.active .nav-link {
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--mz-accent-from), var(--mz-accent-to));
-  color: #fff !important;
+/* 위쪽 메뉴 줄이 사이드바를 덮지 않게 한다 */
+#sidebar {
+  z-index: 100;
 }
 
 #sidebar .nav-item.active .nav-link i,
 #sidebar .nav-item.active .nav-link span {
-  color: #fff !important;
+  color: var(--sw-ink) !important;
 }
 
-/* 글 제목 */
-#post-list .card-title {
-  font-weight: 700;
-  letter-spacing: -0.01em;
+/* ---------- 위쪽 메뉴 줄: 배경과 밑줄을 화면 끝까지 이어 준다 ---------- */
+#topbar-wrapper {
+  border-image: linear-gradient(var(--topbar-bg) calc(100% - 1px), var(--sw-line) 0) fill 0 / 0 / 0 100vw;
 }
 
-h1[data-toc-skip] {
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
+/* ---------- 홈 맨 위: 소개와 장 목록 ---------- */
+#home-intro {
+  margin: 2.5rem 0 2rem;
 
-/* 태그 / 카테고리 칩을 알약으로 */
-.post-tag,
-.post-tags .post-tag,
-#access-tags .post-tag {
-  border-radius: 999px !important;
-  background: var(--mz-glass-strong) !important;
-  border: 1px solid var(--mz-glass-border) !important;
-  transition: all 0.2s ease;
-}
+  .home-intro-title {
+    margin: 0 0 0.5rem;
+    color: var(--sw-ink);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+  }
 
-.post-tag:hover {
-  background: linear-gradient(90deg, var(--mz-accent-from), var(--mz-accent-to)) !important;
-  color: #fff !important;
-  border-color: transparent !important;
-}
+  .home-intro-text {
+    margin: 0 0 1.25rem;
+    color: var(--text-muted-color);
+    word-break: keep-all;
+  }
 
-/* 본문 영역도 살짝 유리판 위에 */
-article.px-1 {
-  background: var(--mz-glass);
-  border: 1px solid var(--mz-glass-border);
-  border-radius: 22px;
-  padding: 1.5rem 1.75rem !important;
-  box-shadow: var(--mz-shadow);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  backdrop-filter: blur(16px) saturate(1.4);
-}
+  .home-start {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--sw-ink);
+    color: var(--main-bg) !important;
+    font-weight: 700;
+    text-decoration: none;
 
-@media (max-width: 576px) {
-  article.px-1 {
-    padding: 1.1rem 1rem !important;
-    border-radius: 16px;
+    &:hover {
+      opacity: 0.85;
+    }
   }
 }
 
-/* 텍스트 드래그 색 */
-::selection {
-  background: var(--mz-accent-to);
-  color: #fff;
+#home-chapters {
+  margin: 2.5rem 0;
+
+  #home-intro + & {
+    margin-top: 0;
+  }
+
+  /* 책 차례처럼 왼쪽 세 장, 오른쪽 세 장 */
+  ol {
+    display: grid;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    border-top: 1px solid var(--sw-line);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    padding: 0.75rem 0.25rem;
+    border: 0;
+    color: var(--sw-ink);
+    text-decoration: none;
+
+    &:hover {
+      background: var(--sw-fill);
+    }
+  }
+
+  .chapter-no {
+    color: var(--text-muted-color);
+  }
+
+  .chapter-title {
+    font-weight: 700;
+    word-break: keep-all;
+  }
+
+  .chapter-meta {
+    grid-column: 2;
+    color: var(--text-muted-color);
+    font-size: 0.875rem;
+
+    b {
+      margin-left: 0.5rem;
+      font-weight: 400;
+    }
+  }
+
+  @media (max-width: 575px) {
+    ol {
+      display: block;
+    }
+
+    a {
+      grid-template-columns: 1.5rem 1fr auto;
+      align-items: baseline;
+    }
+
+    .chapter-meta {
+      grid-column: auto;
+    }
+  }
 }
 
-/* 스크롤바 */
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(var(--mz-accent-from), var(--mz-accent-to));
+#home-latest {
+  margin: 0 0 1rem;
+  color: var(--sw-ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+
+  + #post-list {
+    margin-top: 0;
+  }
+}
+
+/* ---------- 홈 글 카드 ---------- */
+#post-list .post-preview {
+  background: var(--card-bg);
+  border: 1px solid var(--sw-line);
+  border-radius: 14px;
+  box-shadow: none;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#post-list .post-preview::before {
+  content: none; /* 기본 테마의 회색 덮개를 쓰지 않는다 */
+}
+
+#post-list .post-preview:hover {
+  transform: translateY(-2px);
+  border-color: var(--sw-line-hover);
+  box-shadow: var(--sw-shadow-hover);
+}
+
+#post-list .card-title {
+  color: var(--sw-ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #post-list .post-preview {
+    transition: none;
+  }
+
+  #post-list .post-preview:hover {
+    transform: none;
+  }
+}
+
+/* ---------- 태그 ---------- */
+.post-tag,
+#access-tags .post-tag {
+  background: var(--sw-fill);
+  border: 1px solid transparent;
   border-radius: 999px;
+}
+
+.post-tag:hover,
+#access-tags .post-tag:hover {
+  background: var(--sw-fill);
+  border-color: var(--sw-line-hover);
+}
+
+/* ---------- 글 본문 ---------- */
+h1[data-toc-skip] {
+  color: var(--sw-ink);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  word-break: keep-all; /* 제목이 단어 중간에서 끊기지 않게 */
+}
+
+article .content {
+  line-height: 1.85;
+
+  h2 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  h3,
+  h4 {
+    font-weight: 700;
+  }
+}
+
+/* 코드 속 한글이 도트 글씨로 나오지 않게 한글 글꼴을 이어 붙인다 */
+code,
+kbd,
+pre,
+.highlight,
+.highlight td,
+.highlight pre {
+  font-family: Consolas, Menlo, 'SFMono-Regular', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', monospace;
+}
+
+/* ---------- 아카이브 줄무늬 ---------- */
+:root #archives ul li:nth-child(odd),
+:root[data-bs-theme] #archives ul li:nth-child(odd),
+:root:not([data-bs-theme]) #archives ul li:nth-child(odd) {
+  background-color: transparent;
+  background-image: none;
+}
+
+#archives ul li {
+  border-radius: 8px;
+}
+
+:root #archives ul li:hover,
+:root[data-bs-theme] #archives ul li:nth-child(odd):hover,
+:root:not([data-bs-theme]) #archives ul li:nth-child(odd):hover {
+  background-color: var(--sw-fill);
+}
+
+/* ---------- 라이트 모드 다이어그램: 기본 보라색을 흰 상자와 회색 선으로 ---------- */
+@mixin sw-mermaid-light {
+  .mermaid {
+    .node rect,
+    .node circle:not(.state-start),
+    .node ellipse,
+    .node polygon,
+    .node path,
+    rect.actor {
+      fill: #ffffff !important;
+      stroke: #a1a1aa !important;
+    }
+
+    .actor-line {
+      stroke: #c4c4cc !important;
+    }
+
+    .cluster rect,
+    rect.note {
+      fill: #f7f7f8 !important;
+      stroke: #d4d4d8 !important;
+    }
+
+    .edgeLabel,
+    .edgeLabel p,
+    .edgeLabel rect,
+    .labelBkg {
+      background-color: #ffffff !important;
+      fill: #ffffff !important;
+    }
+
+    .edgeLabel text,
+    .edgeLabel tspan {
+      fill: #2f2f35 !important;
+    }
+  }
+}
+
+:root[data-bs-theme='light'] {
+  @include sw-mermaid-light;
+}
+
+@media not all and (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) {
+    @include sw-mermaid-light;
+  }
 }

@@ -4,6 +4,60 @@ layout: default
 
 {% include lang.html %}
 
+{% if paginator.page == 1 and page.chapters %}
+  {% assign first_post = site.posts | last %}
+
+  <section id="home-intro" class="px-xl-1">
+    <h2 class="home-intro-title">기술 스택 칸에 <span class="text-nowrap">"아직 없어요 ㅠ"라고</span> 적고 시작했다</h2>
+    <p class="home-intro-text">부트캠프에서 배우고 틀린 것들을 날짜대로 적은 <span class="text-nowrap">글 {{ site.posts | size }}편.</span></p>
+    <a class="home-start" href="{{ first_post.url | relative_url }}">첫 글부터 읽기</a>
+  </section>
+
+  <nav id="home-chapters" class="px-xl-1" aria-label="장 목록">
+    <ol>
+      {% for chapter in page.chapters %}
+        {% assign next_chapter = page.chapters[forloop.index] %}
+        {% assign chapter_from = chapter.from | date: '%Y%m%d' | plus: 0 %}
+        {% assign chapter_to = 99999999 %}
+        {% if next_chapter %}
+          {% assign chapter_to = next_chapter.from | date: '%Y%m%d' | plus: 0 %}
+        {% endif %}
+
+        {% assign chapter_count = 0 %}
+        {% assign chapter_first = nil %}
+        {% assign chapter_last = nil %}
+
+        {% comment %} site.posts는 최신 글부터 나오므로 마지막에 남는 글이 그 장의 첫 글이다 {% endcomment %}
+        {% for post in site.posts %}
+          {% assign post_day = post.date | date: '%Y%m%d' | plus: 0 %}
+          {% if post_day >= chapter_from and post_day < chapter_to %}
+            {% assign chapter_count = chapter_count | plus: 1 %}
+            {% assign chapter_first = post %}
+            {% unless chapter_last %}
+              {% assign chapter_last = post %}
+            {% endunless %}
+          {% endif %}
+        {% endfor %}
+
+        {% if chapter_first %}
+          <li>
+            <a href="{{ chapter_first.url | relative_url }}">
+              <span class="chapter-no" aria-hidden="true">{{ forloop.index }}</span>
+              <span class="chapter-title">{{ chapter.title }}</span>
+              <span class="chapter-meta">
+                {{- chapter_first.date | date: '%-m/%-d' }} ~ {{ chapter_last.date | date: '%-m/%-d' -}}
+                <b>{{ chapter_count }}편</b>
+              </span>
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </nav>
+
+  <h2 id="home-latest" class="px-xl-1">최신 글</h2>
+{% endif %}
+
 {% assign all_pinned = site.posts | where: 'pin', 'true' %}
 {% assign all_normal = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
 
@@ -108,7 +162,23 @@ layout: default
 
                 <!-- categories -->
                 {% if post.categories.size > 0 %}
-                  <i class="far fa-folder-open fa-fw me-1"></i>
+                  {% case post.categories[0] %}
+                    {% when 'Git' %}
+                      {% assign category_icon = 'fab fa-git-alt' %}
+                    {% when 'Frontend' %}
+                      {% assign category_icon = 'fas fa-desktop' %}
+                    {% when 'AI' %}
+                      {% assign category_icon = 'far fa-comments' %}
+                    {% when 'Java' %}
+                      {% assign category_icon = 'fab fa-java' %}
+                    {% when 'Database' %}
+                      {% assign category_icon = 'fas fa-database' %}
+                    {% when 'Backend' %}
+                      {% assign category_icon = 'fas fa-server' %}
+                    {% else %}
+                      {% assign category_icon = 'far fa-folder-open' %}
+                  {% endcase %}
+                  <i class="{{ category_icon }} fa-fw me-1"></i>
                   <span class="categories">
                     {% for category in post.categories %}
                       {{ category }}

@@ -96,9 +96,9 @@
   border-image: linear-gradient(var(--topbar-bg) calc(100% - 1px), var(--sw-line) 0) fill 0 / 0 / 0 100vw;
 }
 
-/* ---------- 홈 맨 위: 소개와 장 목록 ---------- */
+/* ---------- 홈: 소개, 차례, 최신 글 ---------- */
 #home-intro {
-  margin: 2.5rem 0 2rem;
+  margin: 2.5rem 0 3rem;
 
   .home-intro-title {
     margin: 0 0 0.5rem;
@@ -132,141 +132,113 @@
   }
 }
 
-#home-chapters {
-  margin: 2.5rem 0;
+#home-chapters,
+#home-latest {
+  margin-bottom: 3rem;
 
-  #home-intro + & {
-    margin-top: 0;
+  h2 {
+    margin: 0 0 0.75rem;
+    color: var(--sw-ink);
+    font-size: 1.15rem;
+    font-weight: 700;
   }
+}
 
-  /* 책 차례처럼 왼쪽 세 장, 오른쪽 세 장 */
-  ol {
-    display: grid;
-    grid-template-rows: repeat(3, auto);
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    column-gap: 2rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
+/* 차례와 최신 글이 같은 줄 모양을 쓴다: 왼쪽 제목, 오른쪽 날짜 */
+.home-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
   li {
     border-top: 1px solid var(--sw-line);
   }
 
   a {
-    display: grid;
-    grid-template-columns: 1.5rem 1fr;
-    padding: 0.75rem 0.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.8rem 0;
     border: 0;
-    color: var(--sw-ink);
+    color: var(--sw-ink) !important;
     text-decoration: none;
 
-    &:hover {
-      background: var(--sw-fill);
+    &:hover .row-title {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
     }
   }
 
-  .chapter-no {
-    color: var(--text-muted-color);
-  }
-
-  .chapter-title {
-    font-weight: 700;
+  .row-title {
+    font-weight: 600;
     word-break: keep-all;
   }
 
-  .chapter-meta {
-    grid-column: 2;
+  .row-no {
+    display: inline-block;
+    width: 1.5rem;
+    color: var(--text-muted-color);
+    font-weight: 400;
+  }
+
+  .row-date {
+    flex-shrink: 0;
     color: var(--text-muted-color);
     font-size: 0.875rem;
+  }
+}
 
-    b {
-      margin-left: 0.5rem;
-      font-weight: 400;
+/* 차례는 넓은 화면에서 왼쪽 세 장, 오른쪽 세 장 */
+@media (min-width: 768px) {
+  #home-chapters .home-rows {
+    display: grid;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+}
+
+.home-more {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+/* ---------- 목차가 없는 화면은 오른쪽 칸 없이 넓게 ---------- */
+@media (min-width: 1200px) {
+  #main-wrapper .container:not(:has(#toc-wrapper)) > .row {
+    > #panel-wrapper {
+      display: none;
+    }
+
+    > main,
+    > #tail-wrapper {
+      flex: 0 0 100%;
+      width: 100%;
+      max-width: 100%;
     }
   }
 
-  @media (max-width: 575px) {
-    ol {
-      display: block;
-    }
+  /* 검색창 오른쪽 끝을 본문 끝에 맞춘다 */
+  #main-wrapper .container:not(:has(#toc-wrapper)) #topbar {
+    padding-right: 1.5rem !important;
 
-    a {
-      grid-template-columns: 1.5rem 1fr auto;
-      align-items: baseline;
-    }
-
-    .chapter-meta {
-      grid-column: auto;
+    #search {
+      margin-right: 0;
     }
   }
 }
 
-#home-latest {
-  margin: 0 0 1rem;
-  color: var(--sw-ink);
-  font-size: 1.2rem;
-  font-weight: 700;
-
-  + #post-list {
-    margin-top: 0;
+@media (min-width: 1650px) {
+  #main-wrapper .container:not(:has(#toc-wrapper)) #topbar {
+    padding-right: 4.5rem !important;
   }
 }
 
-/* ---------- 홈 글 카드 ---------- */
-#post-list .post-preview {
-  background: var(--card-bg);
-  border: 1px solid var(--sw-line);
-  border-radius: 14px;
-  box-shadow: none;
-  overflow: hidden;
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-#post-list .post-preview::before {
-  content: none; /* 기본 테마의 회색 덮개를 쓰지 않는다 */
-}
-
-#post-list .post-preview:hover {
-  transform: translateY(-2px);
-  border-color: var(--sw-line-hover);
-  box-shadow: var(--sw-shadow-hover);
-}
-
-#post-list .card-title {
-  color: var(--sw-ink);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  word-break: keep-all;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #post-list .post-preview {
-    transition: none;
-  }
-
-  #post-list .post-preview:hover {
-    transform: none;
-  }
-}
-
-/* ---------- 태그 ---------- */
-.post-tag,
-#access-tags .post-tag {
-  background: var(--sw-fill);
-  border: 1px solid transparent;
-  border-radius: 999px;
-}
-
-.post-tag:hover,
-#access-tags .post-tag:hover {
-  background: var(--sw-fill);
-  border-color: var(--sw-line-hover);
+/* 검색 결과에도 태그를 보이지 않는다 */
+#search-results .post-meta > div:has(.fa-tag) {
+  display: none;
 }
 
 /* ---------- 글 본문 ---------- */

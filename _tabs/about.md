@@ -1,7 +1,7 @@
 ---
 layout: page
 icon: fas fa-user
-order: 4
+order: 2
 ---
 
 ## 소개글

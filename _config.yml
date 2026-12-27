@@ -138,8 +138,6 @@ pwa:
     enabled: true
     deny_paths:
 
-paginate: 10
-
 # The base URL of your site
 baseurl: "/my-blog"
 
@@ -209,10 +207,8 @@ exclude:
   - markdown-test.md
 
 jekyll-archives:
-  enabled: [categories, tags]
+  enabled: [categories]
   layouts:
     category: category
-    tag: tag
   permalinks:
-    tag: /tags/:name/
     category: /categories/:name/

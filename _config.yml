@@ -135,7 +135,7 @@ assets:
 pwa:
   enabled: true
   cache:
-    enabled: true
+    enabled: false # 켜면 새로 올려도 브라우저에 저장된 예전 화면이 먼저 나온다
     deny_paths:
 
 # The base URL of your site

@@ -2,66 +2,46 @@
 layout: default
 ---
 
-{% include lang.html %}
-
-{% assign first_post = site.posts | last %}
-
 <section id="home-intro">
-  <h2 class="home-intro-title">기술 스택 칸에 <span class="text-nowrap">"아직 없어요 ㅠ"라고</span> 적고 시작했다</h2>
-  <p class="home-intro-text">부트캠프에서 배우고 틀린 것들을 날짜대로 적은 <span class="text-nowrap">글 {{ site.posts | size }}편.</span></p>
-  <a class="home-start" href="{{ first_post.url | relative_url }}">첫 글부터 읽기</a>
+  <img src="{{ '/assets/img/profile-full.jpg' | relative_url }}" alt="{{ site.social.name }}" width="720" height="989">
+  <div>
+    <h1>{{ site.tagline }}</h1>
+    <p>{{ site.description }}</p>
+  </div>
 </section>
 
-<section id="home-chapters">
-  <h2>차례</h2>
-  <ol class="home-rows">
-    {% for chapter in page.chapters %}
-      {% assign next_chapter = page.chapters[forloop.index] %}
-      {% assign chapter_from = chapter.from | date: '%Y%m%d' | plus: 0 %}
-      {% assign chapter_to = 99999999 %}
-      {% if next_chapter %}
-        {% assign chapter_to = next_chapter.from | date: '%Y%m%d' | plus: 0 %}
-      {% endif %}
-
-      {% assign chapter_first = nil %}
-      {% assign chapter_last = nil %}
-
-      {% comment %} site.posts는 최신 글부터 나오므로 마지막에 남는 글이 그 장의 첫 글이다 {% endcomment %}
+{% comment %}
+  글 전체를 목록에 넣어 두고 최신 글 5편만 보여 준다.
+  캘린더에서 날짜를 누르면 assets/js/home-calendar.js가 그날 글로 바꾼다.
+{% endcomment %}
+<section id="home-posts">
+  <div>
+    <div class="list-head">
+      <h2 tabindex="-1" aria-live="polite">최신 글</h2>
+      <button type="button" hidden>최신 글 보기</button>
+    </div>
+    <ul class="post-rows">
       {% for post in site.posts %}
-        {% assign post_day = post.date | date: '%Y%m%d' | plus: 0 %}
-        {% if post_day >= chapter_from and post_day < chapter_to %}
-          {% assign chapter_first = post %}
-          {% unless chapter_last %}
-            {% assign chapter_last = post %}
-          {% endunless %}
-        {% endif %}
-      {% endfor %}
-
-      {% if chapter_first %}
-        <li>
-          <a href="{{ chapter_first.url | relative_url }}">
-            <span class="row-title"><span class="row-no">{{ forloop.index }}</span>{{ chapter.title }}</span>
-            <span class="row-date">
-              {{- chapter_first.date | date: '%-m/%-d' }} ~ {{ chapter_last.date | date: '%-m/%-d' -}}
-            </span>
+        {% include split-title.html title=post.title %}
+        <li data-day="{{ post.date | date: '%Y-%m-%d' }}"{% if forloop.index > 5 %} hidden{% endif %}>
+          <a href="{{ post.url | relative_url }}">
+            <strong>{{ title_main }}</strong>
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-m/%-d' }}</time>
           </a>
         </li>
-      {% endif %}
-    {% endfor %}
-  </ol>
+      {% endfor %}
+    </ul>
+    <a class="home-more" href="{{ '/archives/' | relative_url }}">전체 글 보기</a>
+  </div>
+
+  <div id="calendar" hidden>
+    <div class="cal-head">
+      <button type="button" data-move="-1" aria-label="이전 달"><i class="fas fa-angle-left fa-fw"></i></button>
+      <strong aria-live="polite"></strong>
+      <button type="button" data-move="1" aria-label="다음 달"><i class="fas fa-angle-right fa-fw"></i></button>
+    </div>
+    <div class="cal-grid"></div>
+  </div>
 </section>
 
-<section id="home-latest">
-  <h2>최신 글</h2>
-  <ul class="home-rows">
-    {% for post in site.posts limit: 5 %}
-      <li>
-        <a href="{{ post.url | relative_url }}">
-          <span class="row-title">{{ post.title }}</span>
-          <span class="row-date">{{ post.date | date: '%-m/%-d' }}</span>
-        </a>
-      </li>
-    {% endfor %}
-  </ul>
-  <a class="home-more" href="{{ '/archives/' | relative_url }}">전체 글 보기</a>
-</section>
+<script defer src="{{ '/assets/js/home-calendar.js' | relative_url }}"></script>

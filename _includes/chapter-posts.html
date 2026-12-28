@@ -1,0 +1,20 @@
+{% comment %}
+  index번째(0부터) 장에 들어가는 글을 chapter_posts에 최신 글부터 담는다.
+  장 목록은 index.html의 chapters에 있다.
+{% endcomment %}
+
+{% assign _next_index = include.index | plus: 1 %}
+{% assign _next = include.chapters[_next_index] %}
+{% assign _from = include.chapters[include.index].from | date: '%Y%m%d' | plus: 0 %}
+{% assign _to = 99999999 %}
+{% if _next %}
+  {% assign _to = _next.from | date: '%Y%m%d' | plus: 0 %}
+{% endif %}
+
+{% assign chapter_posts = '' | split: '' %}
+{% for _post in site.posts %}
+  {% assign _day = _post.date | date: '%Y%m%d' | plus: 0 %}
+  {% if _day >= _from and _day < _to %}
+    {% assign chapter_posts = chapter_posts | push: _post %}
+  {% endif %}
+{% endfor %}

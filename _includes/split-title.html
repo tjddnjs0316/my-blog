@@ -1,0 +1,14 @@
+{% comment %}
+  "SQL을 안 썼는데 저장이 됐다 (JPA)" 같은 제목을 title_main과 title_sub(괄호 안)로 나눈다.
+  괄호로 끝나지 않는 제목은 title_sub가 비어 있다.
+{% endcomment %}
+
+{% assign title_main = include.title %}
+{% assign title_sub = '' %}
+{% assign _last_char = include.title | slice: -1 %}
+{% if _last_char == ')' and include.title contains ' (' %}
+  {% assign _tail = include.title | split: ' (' | last %}
+  {% assign title_sub = _tail | remove: ')' %}
+  {% assign _tail = ' (' | append: _tail %}
+  {% assign title_main = include.title | replace: _tail, '' %}
+{% endif %}

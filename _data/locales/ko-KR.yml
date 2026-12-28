@@ -2,3 +2,7 @@
 tabs:
   archives: 전체 글
   about: 소개
+  categories: 분야
+
+panel:
+  toc: 목차

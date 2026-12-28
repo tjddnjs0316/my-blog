@@ -1,0 +1,19 @@
+<!-- 글 아래의 이전 글, 다음 글 -->
+
+<nav class="post-nav" aria-label="이전 글과 다음 글">
+  {% if page.previous.url %}
+    {% include split-title.html title=page.previous.title %}
+    <a href="{{ page.previous.url | relative_url }}">
+      <small>{{ site.data.locales[include.lang].post.button.previous }}</small>
+      {{ title_main }}
+    </a>
+  {% endif %}
+
+  {% if page.next.url %}
+    {% include split-title.html title=page.next.title %}
+    <a class="next" href="{{ page.next.url | relative_url }}">
+      <small>{{ site.data.locales[include.lang].post.button.next }}</small>
+      {{ title_main }}
+    </a>
+  {% endif %}
+</nav>

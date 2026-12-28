@@ -1,0 +1,13 @@
+{% comment %} 글 제목과 날짜만 있는 목록. 전체 글과 분야 화면이 같이 쓴다 {% endcomment %}
+
+<ul class="title-rows">
+  {% for post in include.posts %}
+    {% include split-title.html title=post.title %}
+    <li>
+      <a href="{{ post.url | relative_url }}">
+        <span><strong>{{ title_main }}</strong>{% if title_sub != '' %} <small>{{ title_sub }}</small>{% endif %}</span>
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-m/%-d' }}</time>
+      </a>
+    </li>
+  {% endfor %}
+</ul>

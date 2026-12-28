@@ -1,0 +1,69 @@
+<!-- 위쪽 메뉴: 블로그 이름, 전체 글, 소개, 검색, 화면 모드 -->
+
+<header id="topbar-wrapper">
+  <div id="topbar">
+    <a class="site-name" href="{{ '/' | relative_url }}">
+      {% unless page.layout == 'home' %}
+        <img src="{{ site.avatar | relative_url }}" alt="" width="32" height="32">
+      {% endunless %}
+      {{ site.title }}
+    </a>
+
+    <nav id="site-nav" aria-label="메뉴">
+      {% assign menu_tabs = site.tabs | where_exp: 'tab', 'tab.hide_menu != true' %}
+      {% for tab in menu_tabs %}
+        {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
+        <a href="{{ tab.url | relative_url }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>
+          {{- site.data.locales[include.lang].tabs.[tab_name] | default: tab.title -}}
+        </a>
+      {% endfor %}
+
+      <button type="button" id="search-trigger" aria-label="{{ site.data.locales[include.lang].search.hint }}">
+        <i class="fas fa-search fa-fw"></i>
+      </button>
+
+      {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
+        <div class="btn-group">
+          <button type="button" id="mode-toggle" aria-label="화면 모드" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-regular fa-moon fa-fw"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <button class="dropdown-item" type="button" data-theme-mode="light">
+                {{- site.data.locales[include.lang].theme.light -}}
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item" type="button" data-theme-mode="dark">
+                {{- site.data.locales[include.lang].theme.dark -}}
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item" type="button" data-theme-mode="system">
+                {{- site.data.locales[include.lang].theme.system -}}
+              </button>
+            </li>
+          </ul>
+        </div>
+      {% endunless %}
+    </nav>
+
+    <search id="search">
+      <i class="fas fa-search fa-fw"></i>
+      <input
+        class="form-control"
+        id="search-input"
+        type="search"
+        aria-label="{{ site.data.locales[include.lang].search.hint }}"
+        autocomplete="off"
+        placeholder="{{ site.data.locales[include.lang].search.hint }}..."
+      >
+    </search>
+    <button type="button" id="search-cancel">{{ site.data.locales[include.lang].search.cancel }}</button>
+
+    <!-- 테마 자바스크립트가 찾는 자리. 지우면 검색이 멈춘다 -->
+    <span id="sidebar" hidden></span>
+    <span id="sidebar-trigger" hidden></span>
+    <span id="topbar-title" hidden></span>
+  </div>
+</header>

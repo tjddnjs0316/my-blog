@@ -1,8 +1,10 @@
 # 홈 달력에 이름이 나오는 날. holiday: true는 쉬는 날이고 날짜가 빨간색으로 나온다.
 # 이름은 휴대폰 달력 칸에도 들어가게 짧게 적는다. 해마다 바뀌는 날이 있으니 새해가 되면 그해 것을 더한다.
 # 달력은 여기 적힌 마지막 날의 달까지 넘어간다.
+# bootcamp가 적힌 두 날짜로 홈의 부트캠프 진행률을 계산한다.
 - { date: 2026-08-15, name: 광복절, holiday: true }
 - { date: 2026-08-17, name: 대체 공휴일, holiday: true }
+- { date: 2026-08-26, name: 개강일, bootcamp: start }
 - { date: 2026-09-24, name: 추석 연휴, holiday: true }
 - { date: 2026-09-25, name: 추석, holiday: true }
 - { date: 2026-09-26, name: 추석 연휴, holiday: true }
@@ -19,3 +21,4 @@
 - { date: 2027-02-07, name: 설날, holiday: true }
 - { date: 2027-02-08, name: 설 연휴, holiday: true }
 - { date: 2027-02-09, name: 대체 공휴일, holiday: true }
+- { date: 2027-02-16, name: 수료식, bootcamp: end }

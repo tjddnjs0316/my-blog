@@ -3,11 +3,8 @@ layout: default
 ---
 
 <section id="home-intro">
-  <img src="{{ '/assets/img/profile-full.jpg' | relative_url }}" alt="{{ site.social.name }}" width="720" height="989">
-  <div>
-    <h1>{{ site.tagline }}</h1>
-    <p>{{ site.description }}</p>
-  </div>
+  <h1>{{ site.tagline }}</h1>
+  <p>{{ site.description }}</p>
 </section>
 
 {% comment %}
@@ -15,7 +12,27 @@ layout: default
   캘린더에서 날짜를 누르면 assets/js/home-calendar.js가 그날 글로 바꾼다.
 {% endcomment %}
 <section id="home-posts">
-  <div>
+  <div id="calendar" hidden>
+    <div class="cal-scene">
+      <div class="cal-page">
+        <div class="cal-head">
+          <p class="cal-title" aria-live="polite">
+            <span class="cal-year"></span>
+            <strong></strong><span class="cal-unit">월</span>
+          </p>
+          <button type="button" data-move="-1" aria-label="이전 달"><i class="fas fa-angle-left fa-fw"></i></button>
+          <button type="button" data-move="1" aria-label="다음 달"><i class="fas fa-angle-right fa-fw"></i></button>
+        </div>
+        <div class="cal-week" aria-hidden="true">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div class="cal-grid"></div>
+      </div>
+    </div>
+    <div class="cal-rings" aria-hidden="true"></div>
+  </div>
+
+  <div class="home-list">
     <div class="list-head">
       <h2 tabindex="-1" aria-live="polite">최신 글</h2>
       <button type="button" hidden>최신 글 보기</button>
@@ -33,15 +50,7 @@ layout: default
     </ul>
     <a class="home-more" href="{{ '/archives/' | relative_url }}">전체 글 보기</a>
   </div>
-
-  <div id="calendar" hidden>
-    <div class="cal-head">
-      <button type="button" data-move="-1" aria-label="이전 달"><i class="fas fa-angle-left fa-fw"></i></button>
-      <strong aria-live="polite"></strong>
-      <button type="button" data-move="1" aria-label="다음 달"><i class="fas fa-angle-right fa-fw"></i></button>
-    </div>
-    <div class="cal-grid"></div>
-  </div>
 </section>
 
-<script defer src="{{ '/assets/js/home-calendar.js' | relative_url }}"></script>
+{% comment %} 다른 파일을 기다리지 않고 달력을 바로 그리려고 defer를 쓰지 않는다. {% endcomment %}
+<script src="{{ '/assets/js/home-calendar.js' | relative_url }}"></script>

@@ -26,6 +26,11 @@
   --sw-tint: #e2f0e8; /* 캘린더에서 글이 있는 날 */
   --sw-tint-ink: #17603d;
   --sw-code-bg: #1c2024;
+  --sw-paper: #ffffff; /* 달력 종이 */
+  --sw-paper-back: #f3f4f2; /* 종이 뒷면 */
+  --sw-paper-line: #d9dde0;
+  --sw-paper-shadow: rgb(28 32 36 / 10%);
+  --sw-sunday: #b23b34;
 }
 
 /* ---------- 다크 모드 ---------- */
@@ -40,6 +45,11 @@
   --sw-tint: #1e3a2c;
   --sw-tint-ink: #a5dfc0;
   --sw-code-bg: #0d0f11;
+  --sw-paper: #1d2125;
+  --sw-paper-back: #272c31;
+  --sw-paper-line: #353b41;
+  --sw-paper-shadow: rgb(0 0 0 / 40%);
+  --sw-sunday: #e58f88;
 }
 
 /* ---------- 테마가 쓰는 변수에 위 색을 이어 준다 ---------- */
@@ -349,22 +359,11 @@ main > article.px-1 {
 
 /* ---------- 홈: 소개 ---------- */
 #home-intro {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 40px 0 56px;
-
-  img {
-    flex-shrink: 0;
-    width: 80px;
-    height: auto;
-    border: 1px solid var(--sw-line);
-    border-radius: 10px;
-  }
+  padding: 24px 0 48px;
 
   h1 {
     margin: 0;
-    font-size: 1.625rem;
+    font-size: 1.375rem;
     font-weight: 700;
     line-height: 1.4;
     letter-spacing: -0.02em;
@@ -373,6 +372,7 @@ main > article.px-1 {
   p {
     margin: 4px 0 0;
     color: var(--sw-sub);
+    font-size: 0.9375rem;
   }
 }
 
@@ -385,13 +385,9 @@ main > article.px-1 {
 /* ---------- 홈: 글 목록과 캘린더 ---------- */
 #home-posts {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 368px;
-  gap: 72px;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 56px;
   align-items: start;
-
-  > div:first-child {
-    min-height: 360px; /* 글이 적은 날을 골라도 화면이 흔들리지 않게 */
-  }
 
   .list-head {
     display: flex;
@@ -462,107 +458,270 @@ main > article.px-1 {
   font-weight: 600;
 }
 
+/*
+ * 종이 달력
+ * .cal-page가 지금 보이는 한 장이고, 넘기는 동안만 .cal-flip이 위에 생긴다.
+ * 넘기는 움직임은 assets/js/home-calendar.js에 있다.
+ */
 #calendar {
-  padding: 20px 20px 24px;
-  border: 1px solid var(--sw-line);
-  border-radius: 16px;
+  --cal-rows: 456px;
+
+  position: relative;
+  z-index: 2; /* 넘어가는 종이가 위쪽 글씨보다 앞에 오게 */
+  perspective: 3000px;
+  perspective-origin: 50% 20%;
+  touch-action: pan-y;
 
   button {
     border: 0;
     background: none;
     color: inherit;
   }
+}
 
-  .cal-head {
+.cal-scene {
+  position: relative;
+  transform-style: preserve-3d;
+
+  /* 밑에 겹쳐 있는 다음 장들 */
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 12px 4px -5px;
+    border: 1px solid var(--sw-paper-line);
+    border-radius: 4px;
+    background: var(--sw-paper);
+    transform: translateZ(-1px);
+  }
+
+  &::before {
+    inset: 12px 8px -10px;
+    box-shadow: 0 16px 32px var(--sw-paper-shadow);
+    transform: translateZ(-2px);
+  }
+}
+
+.cal-page {
+  position: relative;
+  padding: 36px 24px 24px;
+  border: 1px solid var(--sw-paper-line);
+  border-radius: 4px;
+  background: var(--sw-paper);
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+
+  button {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    color: var(--sw-sub);
+
+    &:hover:not(:disabled) {
+      background: var(--sw-fill);
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+}
+
+.cal-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 auto 0 0;
+  font-variant-numeric: tabular-nums;
+
+  strong {
+    order: -1;
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .cal-year {
+    color: var(--sw-sub);
+    font-weight: 500;
+  }
+
+  /* 화면 읽기 프로그램에게만 들려주는 "월" */
+  .cal-unit {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.cal-week,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.cal-week {
+  padding-bottom: 6px;
+  color: var(--sw-mute);
+  font-size: 0.8125rem;
+
+  span {
+    padding-left: 10px;
+  }
+
+  span:first-child {
+    color: var(--sw-sunday);
+  }
+}
+
+.cal-grid {
+  /* 다섯 줄인 달도 여섯 줄인 달도 종이 크기는 같다 */
+  grid-auto-rows: minmax(0, 1fr);
+  height: var(--cal-rows);
+  border-top: 1px solid var(--sw-paper-line);
+  border-left: 1px solid var(--sw-paper-line);
+  font-variant-numeric: tabular-nums;
+
+  > * {
+    position: relative;
+    display: block;
+    padding: 10px;
+    border-right: 1px solid var(--sw-paper-line) !important;
+    border-bottom: 1px solid var(--sw-paper-line) !important;
+    color: var(--sw-mute);
+    line-height: 1;
+    text-align: left;
+  }
+
+  /* 글이 있는 날 */
+  > button {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
+    align-items: flex-start;
+    background: var(--sw-tint) !important;
+    color: var(--sw-tint-ink) !important;
+    font-weight: 700;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
 
-    strong {
-      font-weight: 700;
+    &:hover {
+      box-shadow: inset 0 0 0 2px var(--sw-accent);
     }
 
-    button {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      color: var(--sw-sub);
-
-      &:hover:not(:disabled) {
-        background: var(--sw-fill);
-      }
-
-      &:disabled {
-        opacity: 0.3;
-        cursor: default;
-      }
+    &:focus-visible {
+      z-index: 1;
+      outline-offset: -4px;
     }
   }
 
-  .cal-grid {
+  > :nth-child(7n + 1) {
+    color: var(--sw-sunday) !important;
+  }
+
+  > button[aria-pressed='true'] {
+    background: var(--sw-accent) !important;
+    color: var(--sw-bg) !important;
+  }
+
+  /* 하루에 두 편 이상이면 개수를 적는다 */
+  .cal-count {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-    font-size: 0.9375rem;
-    font-variant-numeric: tabular-nums;
-
-    > * {
-      display: grid;
-      place-items: center;
-      height: 42px;
-      padding: 0;
-      border-radius: 10px;
-      color: var(--sw-mute);
-      line-height: 1;
-    }
-
-    > .cal-week {
-      height: 28px;
-      font-size: 0.8125rem;
-    }
-
-    > button {
-      position: relative;
-      background: var(--sw-tint);
-      color: var(--sw-tint-ink);
-      font-weight: 600;
-      transition:
-        background-color 0.15s,
-        color 0.15s;
-
-      &:hover {
-        box-shadow: inset 0 0 0 2px var(--sw-accent);
-      }
-
-      &[aria-pressed='true'] {
-        background: var(--sw-accent);
-        color: var(--sw-bg);
-      }
-
-      &:has(.cal-dots) {
-        padding-bottom: 6px;
-      }
-    }
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--sw-accent);
+    color: var(--sw-bg);
+    font-size: 0.8125rem;
   }
 
-  /* 하루에 여러 편이면 글 수만큼 점을 찍는다 */
-  .cal-dots {
+  > button[aria-pressed='true'] .cal-count {
+    background: var(--sw-bg);
+    color: var(--sw-accent);
+  }
+}
+
+/* 스프링: 종이 구멍과 그 구멍을 지나는 철사 */
+.cal-rings {
+  position: absolute;
+  top: -11px;
+  right: 20px;
+  left: 20px;
+  height: 32px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='19' width='14' height='8' rx='2' fill='%23596068'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M12.5 23V6a2 2 0 0 1 2-2M19.5 23V6a2 2 0 0 0-2-2' stroke='%23757d85' stroke-width='3'/%3E%3Cpath d='M12 22V7M19 22V7' stroke='%23c3c9ce' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E")
+    0 0 / 32px 32px round;
+  pointer-events: none;
+}
+
+/* 넘어가는 종이: 가로로 나눈 가닥이 이어져 있고, 가닥마다 각도가 달라 휘어 보인다 */
+.cal-flip {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(1px);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.cal-strip {
+  position: absolute;
+  right: 0;
+  left: 0;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+
+  > .cal-front,
+  > .cal-back {
+    position: absolute;
+    inset: 0 0 -1px;
+    overflow: hidden;
+    backface-visibility: hidden;
+  }
+
+  > .cal-back {
+    background: var(--sw-paper-back);
+    transform: rotateX(180deg);
+  }
+
+  .cal-page {
     position: absolute;
     right: 0;
-    bottom: 6px;
     left: 0;
-    display: flex;
-    justify-content: center;
-    gap: 3px;
-
-    i {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: currentColor;
-    }
   }
+}
+
+.cal-shade {
+  position: absolute;
+  inset: 0;
+}
+
+/* 넘어가는 종이가 아래 장에 드리우는 그림자 */
+.cal-cast {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(0 0 0 / 22%), rgb(0 0 0 / 4%));
+  opacity: 0;
+  transform: translateZ(0.5px);
+  pointer-events: none;
+}
+
+.cal-cover {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(0.2px);
+  pointer-events: none;
 }
 
 /* ---------- 전체 글, 소개, 분야 ---------- */
@@ -1075,18 +1234,7 @@ footer {
 @media (max-width: 940px) {
   #home-posts {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-
-    > div:first-child {
-      min-height: 0;
-    }
-  }
-
-  /* 날짜를 누르면 바로 아래에서 글이 바뀌게 캘린더를 위로 올린다 */
-  #calendar {
-    order: -1;
-    width: 100%;
-    max-width: 420px;
+    gap: 48px;
   }
 }
 
@@ -1113,29 +1261,47 @@ footer {
   }
 
   #home-intro {
-    gap: 16px;
-    padding: 24px 0 32px;
-
-    img {
-      width: 64px;
-    }
+    padding: 16px 0 36px;
 
     h1 {
-      font-size: 1.375rem;
-    }
-
-    p {
-      font-size: 0.9375rem;
-      line-height: 1.6;
+      font-size: 1.25rem;
     }
   }
 
   #calendar {
-    padding: 16px 12px 20px;
+    --cal-rows: 318px;
+  }
 
-    .cal-grid > :not(.cal-week) {
-      height: 44px;
+  .cal-page {
+    padding: 32px 12px 16px;
+  }
+
+  .cal-title strong {
+    font-size: 3.25rem;
+  }
+
+  .cal-week span {
+    padding-left: 6px;
+  }
+
+  .cal-grid {
+    > * {
+      padding: 6px;
+      font-size: 0.9375rem;
     }
+
+    .cal-count {
+      right: 4px;
+      bottom: 4px;
+      width: 20px;
+      height: 20px;
+      font-size: 0.75rem;
+    }
+  }
+
+  .cal-rings {
+    right: 12px;
+    left: 12px;
   }
 
   h1.dynamic-title,

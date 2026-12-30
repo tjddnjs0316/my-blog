@@ -1,25 +1,21 @@
-<!-- 위쪽 메뉴: 블로그 이름, 전체 글, 소개, 검색, 화면 모드 -->
+<!-- 위쪽 메뉴: 블로그 이름, 전체 글, 분야, 소개, 검색, 화면 모드 -->
 
 <header id="topbar-wrapper">
   <div id="topbar">
     <a class="site-name" href="{{ '/' | relative_url }}">
-      {% unless page.layout == 'home' %}
-        <img src="{{ site.avatar | relative_url }}" alt="" width="32" height="32">
-      {% endunless %}
       {{ site.title }}
     </a>
 
     <nav id="site-nav" aria-label="메뉴">
-      {% assign menu_tabs = site.tabs | where_exp: 'tab', 'tab.hide_menu != true' %}
-      {% for tab in menu_tabs %}
+      {% for tab in site.tabs %}
         {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
-        {% if tab.url == '/archives/' %}
-          <details id="chapter-menu">
-            <summary{% if tab.url == page.url %} aria-current="page"{% endif %}>
+        {% if tab.url == '/categories/' %}
+          <details id="topic-menu">
+            <summary{% if page.layout == 'category' %} aria-current="page"{% endif %}>
               {{- site.data.locales[include.lang].tabs.[tab_name] | default: tab.title -}}
               <i class="fas fa-angle-down"></i>
             </summary>
-            {% include_cached chapter-menu.html %}
+            {% include_cached topic-menu.html %}
           </details>
         {% else %}
           <a href="{{ tab.url | relative_url }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>
@@ -85,9 +81,9 @@
 </header>
 
 <script>
-  /* 장 메뉴는 바깥을 누르거나 Esc를 누르면 닫힌다. / 키로 검색을 연다. */
+  /* 분야 메뉴는 바깥을 누르거나 Esc를 누르면 닫힌다. / 키로 검색을 연다. */
   (() => {
-    const menu = document.getElementById('chapter-menu');
+    const menu = document.getElementById('topic-menu');
     document.addEventListener('click', (e) => {
       if (menu.open && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false;
     });

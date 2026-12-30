@@ -1,10 +1,16 @@
 ---
 layout: page
-# 전체 글: 일기장 맨 앞의 차례처럼 1장부터, 먼저 쓴 글부터 보여 준다
+# 전체 글: 맨 위에 장 바로가기가 있고, 1장부터 먼저 쓴 글 순서로 보여 준다
 ---
 
 {% assign home = site.pages | where: 'layout', 'home' | first %}
 {% assign last_index = home.chapters.size | minus: 1 %}
+
+<nav id="chapter-nav" aria-label="장 바로가기">
+  {% for chapter in home.chapters %}
+    <a href="#chapter-{{ forloop.index }}"><span>{{ forloop.index }}장</span> {{ chapter.title }}</a>
+  {% endfor %}
+</nav>
 
 <div id="all-posts">
   {% for i in (0..last_index) %}

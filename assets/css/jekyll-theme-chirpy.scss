@@ -245,19 +245,9 @@ main > article.px-1 {
   max-width: none;
 
   .site-name {
-    display: flex;
-    align-items: center;
-    gap: 12px;
     color: var(--sw-ink);
     font-weight: 700;
     white-space: nowrap;
-
-    img {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      box-shadow: 0 0 0 1px var(--sw-line);
-    }
   }
 }
 
@@ -316,8 +306,8 @@ main > article.px-1 {
   display: none;
 }
 
-/* "전체 글"을 누르면 펼쳐지는 장 목록 */
-#chapter-menu {
+/* "분야"를 누르면 펼쳐지는 목록. 세 묶음으로 나누고 묶음 사이에 줄을 긋는다 */
+#topic-menu {
   summary {
     gap: 6px;
     list-style: none;
@@ -347,17 +337,24 @@ main > article.px-1 {
     top: 48px;
     right: 10px;
     display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 0 24px;
-    width: 640px;
+    grid-template-columns: repeat(3, 1fr);
+    width: 600px;
     max-height: calc(100vh - 72px);
     max-height: calc(100dvh - 72px);
-    padding: 16px;
+    padding: 20px 0;
     overflow-y: auto;
     border: 1px solid var(--sw-paper-line);
     border-radius: 8px;
     background: var(--sw-paper);
     box-shadow: 0 12px 32px var(--sw-paper-shadow);
+  }
+
+  section {
+    padding: 0 12px;
+
+    + section {
+      border-left: 1px solid var(--sw-line);
+    }
   }
 
   h2 {
@@ -375,12 +372,6 @@ main > article.px-1 {
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  .topics {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 8px;
   }
 
   .menu-panel a {
@@ -403,13 +394,6 @@ main > article.px-1 {
     color: var(--sw-mute);
     font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
-  }
-
-  .menu-panel .all {
-    grid-column: 1 / -1;
-    margin-top: 12px;
-    color: var(--sw-accent);
-    font-weight: 600;
   }
 }
 
@@ -928,6 +912,35 @@ h1.dynamic-title ~ .content {
   margin: 0 -56px 0 calc(-32px - var(--sw-gutter));
 }
 
+/* 전체 글 맨 위의 장 바로가기 */
+#chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  margin: -8px -12px 20px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 8px;
+    color: var(--sw-ink) !important;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--sw-fill);
+    }
+  }
+
+  span {
+    color: var(--sw-mute);
+  }
+}
+
 #all-posts {
   @include sw-ruled;
 
@@ -1068,10 +1081,9 @@ article .content {
     text-decoration: none !important;
   }
 
+  /* 테마가 소제목마다 붙이는 # 링크는 숨긴다. 그 자리로는 목차로 간다 */
   a.anchor {
-    border: 0 !important;
-    color: var(--sw-mute) !important;
-    text-decoration: none;
+    display: none;
   }
 
   code.highlighter-rouge {
@@ -1462,20 +1474,24 @@ footer {
     }
   }
 
-  /* 휴대폰에서는 장 아래에 분야를 놓는다 */
-  #chapter-menu .menu-panel {
+  /* 휴대폰에서는 세 묶음을 위아래로 놓는다 */
+  #topic-menu .menu-panel {
     right: 0;
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px 0;
     width: calc(100vw - 40px);
-    padding: 12px 8px;
+    padding: 4px 0;
+
+    section {
+      padding: 12px 8px;
+
+      + section {
+        border-top: 1px solid var(--sw-line);
+        border-left: 0;
+      }
+    }
 
     a {
       height: 40px;
-    }
-
-    .all {
-      margin-top: 0;
     }
   }
 
@@ -1501,6 +1517,14 @@ footer {
 
     h1 {
       padding-left: calc(var(--sw-gutter) - 4px);
+    }
+  }
+
+  #chapter-nav {
+    margin: -12px 0 16px calc(var(--sw-gutter) - 16px);
+
+    a {
+      height: 44px;
     }
   }
 
@@ -1644,5 +1668,20 @@ footer {
 @media not all and (prefers-color-scheme: dark) {
   :root:not([data-bs-theme]) {
     @include sw-mermaid-light;
+  }
+}
+
+/* 폭이 좁은 휴대폰에서도 전구까지 다 보이게 메뉴 간격을 줄인다 */
+@media (max-width: 380px) {
+  #topbar {
+    gap: 8px;
+  }
+
+  #site-nav {
+    > a,
+    > button,
+    summary {
+      padding: 0 5px;
+    }
   }
 }

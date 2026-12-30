@@ -1,10 +1,8 @@
 ---
 layout: page
 icon: fas fa-user
-order: 2
+order: 3
 ---
-
-## 소개글
 
 ![프로필 사진](/assets/img/profile-full.jpg){: width="240" height="330" style="border: 1px solid var(--sw-line)" }
 

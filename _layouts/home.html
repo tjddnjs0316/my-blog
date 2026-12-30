@@ -8,7 +8,7 @@ layout: default
 </section>
 
 {% comment %}
-  글 전체를 목록에 넣어 두고 최신 글 5편만 보여 준다.
+  글 전체를 목록에 넣어 두고 최신 글 8편만 보여 준다.
   캘린더에서 날짜를 누르면 assets/js/home-calendar.js가 그날 글로 바꾼다.
 {% endcomment %}
 <section id="home-posts">
@@ -40,7 +40,7 @@ layout: default
     <ul class="post-rows">
       {% for post in site.posts %}
         {% include split-title.html title=post.title %}
-        <li data-day="{{ post.date | date: '%Y-%m-%d' }}"{% if forloop.index > 5 %} hidden{% endif %}>
+        <li data-day="{{ post.date | date: '%Y-%m-%d' }}"{% if forloop.index > 8 %} hidden{% endif %}>
           <a href="{{ post.url | relative_url }}">
             <strong>{{ title_main }}</strong>
             <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-m/%-d' }}</time>
@@ -48,7 +48,6 @@ layout: default
         </li>
       {% endfor %}
     </ul>
-    <a class="home-more" href="{{ '/archives/' | relative_url }}">전체 글 보기</a>
   </div>
 </section>
 

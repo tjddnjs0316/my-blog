@@ -1,0 +1,19 @@
+{% comment %} 위쪽 메뉴의 "전체 글"을 누르면 펼쳐지는 장 목록. 모든 화면이 같아서 한 번만 만든다(include_cached) {% endcomment %}
+
+{% assign home = site.pages | where: 'layout', 'home' | first %}
+
+<ul>
+  {% for chapter in home.chapters %}
+    {% assign chapter_index = forloop.index0 %}
+    {% include chapter-posts.html chapters=home.chapters index=chapter_index %}
+    {% if chapter_posts.size > 0 %}
+      <li>
+        <a href="{{ '/archives/' | relative_url }}#chapter-{{ forloop.index }}">
+          <span>{{ forloop.index }}장 {{ chapter.title }}</span>
+          <small>{{ chapter_posts.size }}편</small>
+        </a>
+      </li>
+    {% endif %}
+  {% endfor %}
+  <li class="all"><a href="{{ '/archives/' | relative_url }}">전체 보기</a></li>
+</ul>

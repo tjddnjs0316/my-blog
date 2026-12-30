@@ -28,19 +28,24 @@ script_includes:
 
 <article data-toc="{{ enable_toc }}">
   <header class="post-header">
-    {% if chapter_name %}
-      <a class="post-chapter" href="{{ '/archives/' | relative_url }}#chapter-{{ chapter_no }}">
-        {{- chapter_no }}장 {{ chapter_name -}}
-      </a>
-    {% endif %}
+    {% assign weekdays = '일,월,화,수,목,금,토' | split: ',' %}
+    {% assign weekday = page.date | date: '%w' | plus: 0 %}
+    <div class="post-day">
+      <time datetime="{{ page.date | date_to_xmlschema }}">
+        <span>{{ page.date | date: '%Y년' }}</span>
+        {{ page.date | date: '%-m월 %-d일' }} {{ weekdays[weekday] }}요일
+      </time>
+      {% if chapter_name %}
+        <a class="post-chapter" href="{{ '/archives/' | relative_url }}#chapter-{{ chapter_no }}">
+          {{- chapter_no }}장 {{ chapter_name -}}
+        </a>
+      {% endif %}
+    </div>
     <h1 data-toc-skip>{{ title_main }}</h1>
     {% if page.description %}
       <p class="post-desc">{{ page.description }}</p>
     {% endif %}
-    <p class="post-info">
-      {% if title_sub != '' %}<span>{{ title_sub }}</span>{% endif %}
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y년 %-m월 %-d일' }}</time>
-    </p>
+    {% if title_sub != '' %}<p class="post-info">{{ title_sub }}</p>{% endif %}
   </header>
 
   {% if enable_toc %}

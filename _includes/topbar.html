@@ -13,38 +13,54 @@
       {% assign menu_tabs = site.tabs | where_exp: 'tab', 'tab.hide_menu != true' %}
       {% for tab in menu_tabs %}
         {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
-        <a href="{{ tab.url | relative_url }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>
-          {{- site.data.locales[include.lang].tabs.[tab_name] | default: tab.title -}}
-        </a>
+        {% if tab.url == '/archives/' %}
+          <details id="chapter-menu">
+            <summary{% if tab.url == page.url %} aria-current="page"{% endif %}>
+              {{- site.data.locales[include.lang].tabs.[tab_name] | default: tab.title -}}
+              <i class="fas fa-angle-down"></i>
+            </summary>
+            {% include_cached chapter-menu.html %}
+          </details>
+        {% else %}
+          <a href="{{ tab.url | relative_url }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>
+            {{- site.data.locales[include.lang].tabs.[tab_name] | default: tab.title -}}
+          </a>
+        {% endif %}
       {% endfor %}
 
-      <button type="button" id="search-trigger" aria-label="{{ site.data.locales[include.lang].search.hint }}">
+      <button type="button" id="search-trigger" aria-label="{{ site.data.locales[include.lang].search.hint }}" title="검색 ( / 키 )">
         <i class="fas fa-search fa-fw"></i>
       </button>
 
       {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
-        <div class="btn-group">
-          <button type="button" id="mode-toggle" aria-label="화면 모드" data-bs-toggle="dropdown" aria-expanded="false">
-            <i class="fa-regular fa-moon fa-fw"></i>
-          </button>
-          <ul class="dropdown-menu dropdown-menu-end">
-            <li>
-              <button class="dropdown-item" type="button" data-theme-mode="light">
-                {{- site.data.locales[include.lang].theme.light -}}
-              </button>
-            </li>
-            <li>
-              <button class="dropdown-item" type="button" data-theme-mode="dark">
-                {{- site.data.locales[include.lang].theme.dark -}}
-              </button>
-            </li>
-            <li>
-              <button class="dropdown-item" type="button" data-theme-mode="system">
-                {{- site.data.locales[include.lang].theme.system -}}
-              </button>
-            </li>
-          </ul>
-        </div>
+        <button type="button" id="mode-toggle" aria-label="화면 모드 바꾸기">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M9.5 17.5c0-1.6-.6-2.5-1.6-3.5a5.8 5.8 0 1 1 8.2 0c-1 1-1.6 1.9-1.6 3.5z"/>
+            <path d="M10 21h4"/>
+            <path class="bulb-light" d="M12 1.2v1M4.7 4.2l.8.8M19.3 4.2l-.8.8M1.9 10.5h1M21.1 10.5h1"/>
+          </svg>
+        </button>
+        <!-- 테마 자바스크립트가 찾는 자리. 지우면 검색이 멈춘다 -->
+        <span class="dropdown-menu" hidden></span>
+        <script>
+          /* 전구를 누르면 밝은 화면과 어두운 화면이 바뀐다. 누르기 전에는 기기 설정을 따른다. */
+          (() => {
+            const button = document.getElementById('mode-toggle');
+            const label = () => {
+              const text = Theme.isDark ? '밝은 화면으로 바꾸기' : '어두운 화면으로 바꾸기';
+              button.title = text;
+              button.setAttribute('aria-label', text);
+            };
+            button.addEventListener('click', () => {
+              Theme.update(Theme.isDark ? Theme.Mode.LIGHT : Theme.Mode.DARK);
+              label();
+            });
+            window.addEventListener('message', (e) => {
+              if (e.source === window && e.data?.id === Theme.eventId) label();
+            });
+            label();
+          })();
+        </script>
       {% endunless %}
     </nav>
 
@@ -67,3 +83,29 @@
     <span id="topbar-title" hidden></span>
   </div>
 </header>
+
+<script>
+  /* 장 메뉴는 바깥을 누르거나 Esc를 누르면 닫힌다. / 키로 검색을 연다. */
+  (() => {
+    const menu = document.getElementById('chapter-menu');
+    document.addEventListener('click', (e) => {
+      if (menu.open && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (menu.open) {
+          menu.open = false;
+          menu.querySelector('summary').focus();
+        } else if (document.activeElement.id === 'search-input') {
+          document.getElementById('search-cancel').click();
+        }
+        return;
+      }
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+      e.preventDefault();
+      menu.open = false;
+      document.getElementById('search-trigger').click();
+    });
+  })();
+</script>

@@ -1,16 +1,17 @@
 ---
 layout: page
-# 전체 글: 최신 장부터 장별로 묶어 보여 준다
+# 전체 글: 일기장 맨 앞의 차례처럼 1장부터, 먼저 쓴 글부터 보여 준다
 ---
 
 {% assign home = site.pages | where: 'layout', 'home' | first %}
 {% assign last_index = home.chapters.size | minus: 1 %}
 
 <div id="all-posts">
-  {% for i in (0..last_index) reversed %}
+  {% for i in (0..last_index) %}
     {% assign chapter_no = i | plus: 1 %}
     {% assign chapter = home.chapters[i] %}
     {% include chapter-posts.html chapters=home.chapters index=i %}
+    {% assign chapter_posts = chapter_posts | reverse %}
     {% if chapter_posts.size > 0 %}
       <section>
         <h2 class="chapter-title" id="chapter-{{ chapter_no }}">{{ chapter_no }}장 {{ chapter.title }}</h2>

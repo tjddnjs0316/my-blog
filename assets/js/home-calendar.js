@@ -4,7 +4,7 @@
  * 글 정보는 홈 목록(li[data-day])에서 읽으므로 새 글을 올리면 저절로 들어간다.
  */
 (() => {
-  const LATEST = 5;
+  const LATEST = 8;
   const section = document.getElementById('home-posts');
   const heading = section.querySelector('.list-head h2');
   const backButton = section.querySelector('.list-head button');

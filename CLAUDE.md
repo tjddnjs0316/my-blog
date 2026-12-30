@@ -210,7 +210,7 @@ YYYY-MM-DD-제목.md
 layout: post
 title: "브라우저 캐싱 문제를 React Query로 해결하기"
 date: 2026-08-30 14:00:00 +0900
-categories: [Frontend]
+categories: [리액트]
 tags: [react, react-query, caching]
 ---
 ```
@@ -220,7 +220,7 @@ tags: [react, react-query, caching]
 | `layout` | 필수 | 테마에서 제공하는 레이아웃 이름 (보통 `post`) |
 | `title` | 필수 | 글 제목. 콜론(`:`) 등 특수문자 포함 시 반드시 따옴표로 감싼다 |
 | `date` | 필수 | 파일명 날짜와 일치, 한국 시간대 `+0900` 명시 |
-| `categories` | 권장 | 1~2개, 대분류 중심 |
+| `categories` | 권장 | 1~2개. `index.html`의 `topics`에 있는 분야 이름을 그대로 쓴다. 첫 번째가 글의 중심 분야다 |
 | `tags` | 권장 | 3~5개, 소문자 |
 
 주의사항:
@@ -275,7 +275,7 @@ bundle exec jekyll serve
 layout: post
 title: "겪은 일이 와닿는 제목 (다룬 기술)"
 date: YYYY-MM-DD 21:00:00 +0900
-categories: [카테고리]
+categories: [분야]
 tags: [태그1, 태그2, 태그3]
 mermaid: true   # 다이어그램을 쓰는 글에만
 ---

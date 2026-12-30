@@ -2,7 +2,7 @@
 layout: post
 title: "피카츄 체력이 -200이 됐다 (캡슐화와 추상화)"
 date: 2026-10-07 20:00:00 +0900
-categories: [Java]
+categories: [자바]
 tags: [java, encapsulation, abstraction, oop]
 mermaid: true
 ---

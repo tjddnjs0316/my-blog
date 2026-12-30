@@ -2,7 +2,7 @@
 layout: post
 title: "둘 다 java인데 왜 false일까? (String과 클래스)"
 date: 2026-10-01 21:00:00 +0900
-categories: [Java]
+categories: [자바]
 tags: [java, string, array, class, constructor]
 mermaid: true
 ---

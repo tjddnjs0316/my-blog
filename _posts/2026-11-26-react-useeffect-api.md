@@ -2,7 +2,7 @@
 layout: post
 title: "포켓몬을 화면에 불러오기 (useEffect, API)"
 date: 2026-11-26 21:00:00 +0900
-categories: [Frontend]
+categories: [리액트]
 tags: [react, useeffect, fetch, api]
 mermaid: true
 ---

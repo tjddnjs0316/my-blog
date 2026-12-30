@@ -2,7 +2,7 @@
 layout: post
 title: "가격순으로 정렬한다더니 홍길동전이 먼저 나왔다 (제네릭과 컬렉션)"
 date: 2026-10-07 21:00:00 +0900
-categories: [Java]
+categories: [자바]
 tags: [java, generic, collection, list, set]
 mermaid: true
 ---

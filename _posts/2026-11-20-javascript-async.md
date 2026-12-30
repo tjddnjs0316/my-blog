@@ -2,7 +2,7 @@
 layout: post
 title: "왜 순서대로 실행되지 않을까? (비동기)"
 date: 2026-11-20 21:00:00 +0900
-categories: [Frontend]
+categories: [자바스크립트]
 tags: [javascript, async, promise, fetch]
 mermaid: true
 ---

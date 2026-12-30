@@ -2,7 +2,7 @@
 layout: post
 title: "카드 3장이 왜 한 줄에 안 들어갈까? (Flex와 Grid)"
 date: 2026-09-03 21:00:00 +0900
-categories: [Frontend]
+categories: [HTML·CSS]
 tags: [css, flexbox, grid, tailwind]
 mermaid: true
 ---

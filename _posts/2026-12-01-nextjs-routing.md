@@ -2,7 +2,7 @@
 layout: post
 title: "폴더를 만들었더니 주소가 생겼다 (Next.js)"
 date: 2026-12-01 21:00:00 +0900
-categories: [Frontend]
+categories: [리액트]
 tags: [nextjs, app-router, routing, typescript]
 mermaid: true
 ---

@@ -2,7 +2,7 @@
 layout: post
 title: "이체는 성공했는데 3000원이 사라졌다 (JOIN과 트랜잭션)"
 date: 2026-10-13 21:00:00 +0900
-categories: [Database]
+categories: [데이터베이스]
 tags: [mysql, sql, join, transaction, index]
 mermaid: true
 ---

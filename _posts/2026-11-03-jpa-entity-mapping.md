@@ -2,7 +2,7 @@
 layout: post
 title: "자바 클래스가 테이블이 되기까지 (엔티티 매핑)"
 date: 2026-11-03 21:00:00 +0900
-categories: [Backend]
+categories: [데이터베이스]
 tags: [java, jpa, entity, transactional, hibernate]
 mermaid: true
 ---

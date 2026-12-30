@@ -2,7 +2,7 @@
 layout: post
 title: "핵심 코드는 그대로 두고 로그 남기기 (AOP)"
 date: 2026-10-27 21:00:00 +0900
-categories: [Backend]
+categories: [스프링]
 tags: [java, spring, aop, aspect, logging]
 mermaid: true
 ---

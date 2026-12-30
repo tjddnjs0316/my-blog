@@ -2,7 +2,7 @@
 layout: post
 title: "3초짜리 결제를 기다리지 않는 방법 (비동기, 재시도)"
 date: 2026-12-18 21:00:00 +0900
-categories: [Backend]
+categories: [스프링]
 tags: [java, spring, async, retry, scheduler]
 mermaid: true
 ---

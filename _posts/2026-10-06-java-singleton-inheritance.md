@@ -2,7 +2,7 @@
 layout: post
 title: "하나만 만들기로 했는데 두 개가 만들어졌다 (싱글톤과 상속)"
 date: 2026-10-06 21:00:00 +0900
-categories: [Java]
+categories: [자바]
 tags: [java, static, singleton, inheritance, polymorphism]
 ---
 

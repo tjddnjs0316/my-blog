@@ -2,7 +2,7 @@
 layout: post
 title: "로그인 버튼 뒤에서는 무슨 일이 일어날까? (Spring Security)"
 date: 2026-11-06 21:00:00 +0900
-categories: [Backend]
+categories: [스프링, 보안]
 tags: [java, spring, spring-security, session, bcrypt]
 mermaid: true
 ---

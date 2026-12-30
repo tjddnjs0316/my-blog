@@ -2,7 +2,7 @@
 layout: post
 title: "로그아웃하고 새로고침했더니 500 에러 (쿠키, 세션, 필터)"
 date: 2026-10-23 21:00:00 +0900
-categories: [Backend]
+categories: [서블릿, 보안]
 tags: [java, servlet, cookie, session, filter]
 mermaid: true
 ---

@@ -2,7 +2,7 @@
 layout: post
 title: "판매 중인 메뉴인데 상태가 4로 나왔다 (JDBC)"
 date: 2026-10-15 21:00:00 +0900
-categories: [Database]
+categories: [데이터베이스]
 tags: [java, jdbc, mysql, resultset]
 mermaid: true
 ---

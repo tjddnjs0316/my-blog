@@ -2,7 +2,7 @@
 layout: post
 title: "실행하기 전에 틀린 걸 알려준다 (TypeScript)"
 date: 2026-11-30 21:00:00 +0900
-categories: [Frontend]
+categories: [자바스크립트]
 tags: [typescript, type, union, generic]
 ---
 

@@ -2,7 +2,7 @@
 layout: post
 title: "new를 안 썼는데 객체가 생겼다 (IoC, DI)"
 date: 2026-10-26 21:00:00 +0900
-categories: [Backend]
+categories: [스프링]
 tags: [java, spring, ioc, di, bean]
 mermaid: true
 ---

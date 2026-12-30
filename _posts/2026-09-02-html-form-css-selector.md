@@ -2,7 +2,7 @@
 layout: post
 title: "분명히 색을 줬는데 왜 안 바뀔까? (CSS 선택자)"
 date: 2026-09-02 21:00:00 +0900
-categories: [Frontend]
+categories: [HTML·CSS]
 tags: [html, css, form, selector]
 mermaid: true
 ---

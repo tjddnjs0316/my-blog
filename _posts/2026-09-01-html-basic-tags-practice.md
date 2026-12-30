@@ -2,7 +2,7 @@
 layout: post
 title: "HTML 태그로 자기소개서 만들어보기"
 date: 2026-09-01 21:00:00 +0900
-categories: [Frontend]
+categories: [HTML·CSS]
 tags: [html, table, jekyll, github-pages]
 mermaid: true
 ---

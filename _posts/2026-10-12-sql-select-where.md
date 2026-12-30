@@ -2,7 +2,7 @@
 layout: post
 title: "마늘 메뉴를 찾았는데 하나만 나왔다 (SELECT와 WHERE)"
 date: 2026-10-12 21:00:00 +0900
-categories: [Database]
+categories: [데이터베이스]
 tags: [mysql, sql, select, where, group-by]
 mermaid: true
 ---

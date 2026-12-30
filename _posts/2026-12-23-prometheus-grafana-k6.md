@@ -2,7 +2,7 @@
 layout: post
 title: "숫자를 그래프로 보니 보이는 것 (Prometheus, Grafana)"
 date: 2026-12-23 21:00:00 +0900
-categories: [Backend]
+categories: [서버 운영]
 tags: [prometheus, grafana, k6, promql, load-test]
 mermaid: true
 ---

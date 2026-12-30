@@ -2,7 +2,7 @@
 layout: post
 title: "주소를 치면 어떤 메서드가 실행될까? (Spring MVC)"
 date: 2026-10-28 21:00:00 +0900
-categories: [Backend]
+categories: [스프링]
 tags: [java, spring, mvc, controller, request-mapping]
 mermaid: true
 ---

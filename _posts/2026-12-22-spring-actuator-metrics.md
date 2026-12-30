@@ -2,7 +2,7 @@
 layout: post
 title: "서버야, 지금 괜찮니? (Actuator, 메트릭)"
 date: 2026-12-22 21:00:00 +0900
-categories: [Backend]
+categories: [서버 운영, 스프링]
 tags: [java, spring, actuator, micrometer, metrics]
 mermaid: true
 ---

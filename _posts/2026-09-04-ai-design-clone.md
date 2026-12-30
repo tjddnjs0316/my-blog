@@ -2,7 +2,7 @@
 layout: post
 title: "AI가 뽑아준 색상표, 진짜 그 사이트 색일까?"
 date: 2026-09-04 21:00:00 +0900
-categories: [AI]
+categories: [AI, HTML·CSS]
 tags: [ai-agent, design-system, css, playwright]
 mermaid: true
 ---

@@ -2,7 +2,7 @@
 layout: post
 title: "조건만 뒤집었더니 25살이 학생 할인을 받았다 (조건문과 반복문)"
 date: 2026-09-29 21:00:00 +0900
-categories: [Java]
+categories: [자바]
 tags: [java, if, switch, loop]
 mermaid: true
 ---

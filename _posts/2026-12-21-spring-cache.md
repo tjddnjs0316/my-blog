@@ -2,7 +2,7 @@
 layout: post
 title: "두 번째부터는 DB에 안 물어본다 (Cache)"
 date: 2026-12-21 21:00:00 +0900
-categories: [Backend]
+categories: [스프링]
 tags: [java, spring, cache, caffeine, ttl]
 mermaid: true
 ---

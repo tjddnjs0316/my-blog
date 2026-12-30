@@ -2,7 +2,7 @@
 layout: post
 title: "주소창은 그대로인데 다른 서블릿이 답했다 (forward와 redirect)"
 date: 2026-10-22 21:00:00 +0900
-categories: [Backend]
+categories: [서블릿]
 tags: [java, servlet, forward, redirect]
 mermaid: true
 ---

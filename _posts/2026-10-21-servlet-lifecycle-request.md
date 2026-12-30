@@ -2,7 +2,7 @@
 layout: post
 title: "세 번 불렀는데 init은 한 번만 나왔다 (서블릿 생명주기)"
 date: 2026-10-21 21:00:00 +0900
-categories: [Backend]
+categories: [서블릿]
 tags: [java, servlet, tomcat, http]
 mermaid: true
 ---

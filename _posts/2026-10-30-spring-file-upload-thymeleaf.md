@@ -2,7 +2,7 @@
 layout: post
 title: "내가 올린 파일은 어디로 갔을까? (파일 업로드, 타임리프)"
 date: 2026-10-30 21:00:00 +0900
-categories: [Backend]
+categories: [스프링, 보안]
 tags: [java, spring, file-upload, thymeleaf, xss]
 ---
 

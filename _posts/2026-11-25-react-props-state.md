@@ -2,7 +2,7 @@
 layout: post
 title: "값을 바꿨는데 화면은 왜 그대로일까? (props, state)"
 date: 2026-11-25 21:00:00 +0900
-categories: [Frontend]
+categories: [리액트]
 tags: [react, props, state, usestate]
 mermaid: true
 ---

@@ -2,7 +2,7 @@
 layout: post
 title: "화면을 레고처럼 조립하기 (컴포넌트)"
 date: 2026-11-24 21:00:00 +0900
-categories: [Frontend]
+categories: [리액트]
 tags: [react, component, vite, react-router, css-modules]
 mermaid: true
 ---

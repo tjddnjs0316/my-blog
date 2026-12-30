@@ -2,7 +2,7 @@
 layout: post
 title: "부르질 않았는데 어떻게 나와요? (메서드)"
 date: 2026-09-30 21:00:00 +0900
-categories: [Java]
+categories: [자바]
 tags: [java, method, parameter, return]
 mermaid: true
 ---

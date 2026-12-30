@@ -2,7 +2,7 @@
 layout: post
 title: "서버가 먼저 알려 주는 크리스마스이브 (Loki, 알림)"
 date: 2026-12-24 21:00:00 +0900
-categories: [Backend]
+categories: [서버 운영]
 tags: [loki, grafana, logging, mdc, alert]
 mermaid: true
 ---

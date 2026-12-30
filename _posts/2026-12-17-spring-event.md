@@ -2,7 +2,7 @@
 layout: post
 title: "결제는 됐는데 알림 때문에 취소된다고? (Spring Event)"
 date: 2026-12-17 21:00:00 +0900
-categories: [Backend]
+categories: [스프링, 데이터베이스]
 tags: [java, spring, event, transaction]
 mermaid: true
 ---

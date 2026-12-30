@@ -2,7 +2,7 @@
 layout: post
 title: "작은따옴표 몇 개로 메뉴 36개가 다 나왔다 (PreparedStatement)"
 date: 2026-10-19 21:00:00 +0900
-categories: [Database]
+categories: [데이터베이스, 보안]
 tags: [java, jdbc, preparedstatement, sql-injection]
 mermaid: true
 ---

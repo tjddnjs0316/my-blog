@@ -2,7 +2,7 @@
 layout: post
 title: "'프로그램 종료'가 끝까지 안 나왔다 (예외와 파일)"
 date: 2026-10-08 21:00:00 +0900
-categories: [Java]
+categories: [자바]
 tags: [java, exception, map, file-io]
 ---
 

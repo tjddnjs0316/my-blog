@@ -2,7 +2,7 @@
 layout: post
 title: "자바랑 이름만 비슷했다 (JavaScript 기초)"
 date: 2026-11-17 21:00:00 +0900
-categories: [Frontend]
+categories: [자바스크립트]
 tags: [javascript, hoisting, array, spread, typeof]
 ---
 

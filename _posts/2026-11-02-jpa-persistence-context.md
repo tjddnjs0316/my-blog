@@ -2,7 +2,7 @@
 layout: post
 title: "SQL을 안 썼는데 저장이 됐다 (JPA)"
 date: 2026-11-02 21:00:00 +0900
-categories: [Backend]
+categories: [데이터베이스]
 tags: [java, jpa, hibernate, persistence-context, orm]
 mermaid: true
 ---

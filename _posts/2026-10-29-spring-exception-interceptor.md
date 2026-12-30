@@ -2,7 +2,7 @@
 layout: post
 title: "에러 페이지도 내 손으로 (예외 처리, 인터셉터)"
 date: 2026-10-29 21:00:00 +0900
-categories: [Backend]
+categories: [스프링]
 tags: [java, spring, exception-handler, interceptor, redirect]
 mermaid: true
 ---

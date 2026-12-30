@@ -2,7 +2,7 @@
 layout: post
 title: "배운 걸 다 모아 메뉴판 만들기 (JPA 미니 프로젝트)"
 date: 2026-11-04 21:00:00 +0900
-categories: [Backend]
+categories: [스프링, 데이터베이스]
 tags: [java, spring, jpa, validation, project]
 mermaid: true
 ---

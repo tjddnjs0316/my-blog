@@ -1,10 +1,10 @@
 /*
  * 홈 캘린더
- * 글이 있는 날을 누르면 옆 목록이 그날 글로 바뀌고, 달을 바꾸면 종이 달력처럼 한 장이 넘어간다.
+ * 첫 글을 쓴 달부터 펼쳐지고, 옆 목록에는 펼친 달의 글이 나온다.
+ * 글이 있는 날을 누르면 목록이 그날 글로 바뀌고, 달을 바꾸면 종이 달력처럼 한 장이 넘어간다.
  * 글 정보는 홈 목록(li[data-day])에서 읽으므로 새 글을 올리면 저절로 들어간다.
  */
 (() => {
-  const LATEST = 8;
   const section = document.getElementById('home-posts');
   const heading = section.querySelector('.list-head h2');
   const backButton = section.querySelector('.list-head button');
@@ -17,18 +17,24 @@
   const [prevButton, nextButton] = calendar.querySelectorAll('.cal-head button');
   const grid = calendar.querySelector('.cal-grid');
 
-  const rows = [...list.children]; // 최신 글부터
+  const rows = [...list.children]; // 먼저 쓴 글부터
   if (rows.length === 0) return;
   rows.forEach((row) => row.removeAttribute('hidden'));
 
   const rowsByDay = {};
   rows.forEach((row) => {
-    (rowsByDay[row.dataset.day] ??= []).unshift(row); // 같은 날은 먼저 쓴 글부터
+    (rowsByDay[row.dataset.day] ??= []).push(row);
   });
 
-  const firstMonth = rows.at(-1).dataset.day.slice(0, 7);
-  const lastMonth = rows[0].dataset.day.slice(0, 7);
-  let month = lastMonth;
+  const specialDays = {};
+  JSON.parse(document.getElementById('special-days').textContent).forEach((day) => {
+    specialDays[day.date.slice(0, 10)] = day;
+  });
+
+  const firstMonth = rows[0].dataset.day.slice(0, 7);
+  // 아직 글이 없는 달도 special_days.yml에 적힌 마지막 날의 달까지는 미리 넘겨 볼 수 있다
+  const lastMonth = [rows.at(-1).dataset.day, ...Object.keys(specialDays)].sort().at(-1).slice(0, 7);
+  let month = firstMonth;
   let selected = '';
 
   const pad = (n) => String(n).padStart(2, '0');
@@ -55,41 +61,44 @@
     for (let d = 1; d <= days; d++) {
       const day = `${month}-${pad(d)}`;
       const posts = rowsByDay[day];
-      if (!posts) {
-        cells.push(cell('span', d));
-        continue;
+      const special = specialDays[day];
+      const button = cell(posts ? 'button' : 'span', d);
+      if (special) {
+        button.append(cell('span', special.name, 'cal-name'));
+        button.classList.toggle('cal-off', special.holiday === true);
       }
-      const button = cell('button', d);
+      cells.push(button);
+      if (!posts) continue;
       button.type = 'button';
       button.dataset.day = day;
       button.setAttribute('aria-pressed', String(day === selected));
-      button.setAttribute('aria-label', `${m}월 ${d}일, 글 ${posts.length}편`);
+      button.setAttribute('aria-label', `${m}월 ${d}일${special ? ` ${special.name}` : ''}, 글 ${posts.length}편`);
       if (posts.length > 1) {
         button.append(cell('span', posts.length, 'cal-count'));
       }
-      cells.push(button);
     }
     while (cells.length % 7) cells.push(cell('span'));
     grid.replaceChildren(...cells);
   }
 
+  // 고른 날이 있으면 그날 글, 없으면 펼친 달의 글을 보여 준다
+  function drawList() {
+    const [, m, d] = (selected || month).split('-').map(Number);
+    heading.textContent = selected ? `${m}월 ${d}일 글` : `${m}월 글`;
+    backButton.textContent = `${m}월 글 보기`;
+    backButton.hidden = selected === '';
+    list.replaceChildren(...(rowsByDay[selected] ?? rows.filter((row) => row.dataset.day.startsWith(month))));
+    // 글을 읽고 뒤로 왔을 때 보던 날짜나 달이 남아 있게 주소에 적어 둔다
+    const place = selected || (month === firstMonth ? '' : month);
+    history.replaceState(null, '', place ? `#${place}` : location.pathname + location.search);
+  }
+
   function select(day) {
     finishFlip();
     selected = day;
-    section.classList.toggle('is-day', day !== '');
-    backButton.hidden = day === '';
-    if (day) {
-      const [, m, d] = day.split('-').map(Number);
-      month = day.slice(0, 7);
-      heading.textContent = `${m}월 ${d}일 글`;
-      list.replaceChildren(...rowsByDay[day]);
-    } else {
-      heading.textContent = '최신 글';
-      list.replaceChildren(...rows.slice(0, LATEST));
-    }
+    if (day) month = day.slice(0, 7);
     drawCalendar();
-    // 글을 읽고 뒤로 왔을 때 고른 날짜가 남아 있게 주소에 적어 둔다
-    history.replaceState(null, '', day ? `#${day}` : location.pathname + location.search);
+    drawList();
   }
 
   function moveMonth(step) {
@@ -101,7 +110,9 @@
     finishFlip();
     const before = copyPage();
     month = target;
+    selected = '';
     drawCalendar();
+    drawList();
     if (!reduceMotion.matches) flip(before, step);
   }
 
@@ -233,10 +244,6 @@
 
   calendar.hidden = false;
   const fromUrl = location.hash.slice(1);
-  if (rowsByDay[fromUrl]) {
-    select(fromUrl);
-  } else {
-    list.replaceChildren(...rows.slice(0, LATEST));
-    drawCalendar();
-  }
+  if (/^\d{4}-\d{2}$/.test(fromUrl) && fromUrl >= firstMonth && fromUrl <= lastMonth) month = fromUrl;
+  select(rowsByDay[fromUrl] ? fromUrl : '');
 })();

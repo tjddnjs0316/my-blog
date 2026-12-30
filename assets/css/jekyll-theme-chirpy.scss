@@ -767,6 +767,7 @@ main > article.px-1 {
   /* 글이 있는 날 */
   > button {
     display: flex;
+    flex-direction: column;
     align-items: flex-start;
     background: var(--sw-tint) !important;
     color: var(--sw-tint-ink) !important;
@@ -788,8 +789,18 @@ main > article.px-1 {
     }
   }
 
-  > span:nth-child(7n + 1) {
+  > span:nth-child(7n + 1),
+  > .cal-off {
     color: var(--sw-sunday) !important;
+  }
+
+  /* 공휴일과 기념일 이름 */
+  .cal-name {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.25;
   }
 
   /* 누른 날 */
@@ -1566,6 +1577,13 @@ footer {
     > * {
       padding: 6px;
       font-size: 0.9375rem;
+    }
+
+    .cal-name {
+      margin: 3px -4px 0 0;
+      font-size: 0.6875rem;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
     }
 
     .cal-count {

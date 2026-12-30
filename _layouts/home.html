@@ -8,9 +8,11 @@ layout: default
 </section>
 
 {% comment %}
-  글 전체를 목록에 넣어 두고 최신 글 8편만 보여 준다.
-  캘린더에서 날짜를 누르면 assets/js/home-calendar.js가 그날 글로 바꾼다.
+  글 전체를 먼저 쓴 글부터 목록에 넣어 두고 첫 달 글만 보여 준다.
+  캘린더에서 달을 넘기거나 날짜를 누르면 assets/js/home-calendar.js가 그달 글, 그날 글로 바꾼다.
 {% endcomment %}
+{% assign posts = site.posts | reverse %}
+{% assign first_month = posts.first.date | date: '%Y-%m' %}
 <section id="home-posts">
   <div id="calendar" hidden>
     <div class="cal-scene">
@@ -34,13 +36,14 @@ layout: default
 
   <div class="home-list">
     <div class="list-head">
-      <h2 tabindex="-1" aria-live="polite">최신 글</h2>
-      <button type="button" hidden>최신 글 보기</button>
+      <h2 tabindex="-1" aria-live="polite">{{ posts.first.date | date: '%-m월 글' }}</h2>
+      <button type="button" hidden></button>
     </div>
     <ul class="post-rows">
-      {% for post in site.posts %}
+      {% for post in posts %}
         {% include split-title.html title=post.title %}
-        <li data-day="{{ post.date | date: '%Y-%m-%d' }}"{% if forloop.index > 8 %} hidden{% endif %}>
+        {% assign post_month = post.date | date: '%Y-%m' %}
+        <li data-day="{{ post.date | date: '%Y-%m-%d' }}"{% if post_month != first_month %} hidden{% endif %}>
           <a href="{{ post.url | relative_url }}">
             <strong>{{ title_main }}</strong>
             <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-m/%-d' }}</time>
@@ -50,6 +53,9 @@ layout: default
     </ul>
   </div>
 </section>
+
+{% comment %} 달력에 이름이 나오는 날. _data/special_days.yml에 적는다 {% endcomment %}
+<script type="application/json" id="special-days">{{ site.data.special_days | jsonify }}</script>
 
 {% comment %} 다른 파일을 기다리지 않고 달력을 바로 그리려고 defer를 쓰지 않는다. {% endcomment %}
 <script src="{{ '/assets/js/home-calendar.js' | relative_url }}"></script>
